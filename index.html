@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research projects · Lemma Safety</title>
+  <meta name="description" content="Explore sample projects in theoretical AI safety and see what working with a research mentor involves.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/lemma.svg">
+  <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script defer src="assets/lemmas.js?v=3"></script>
+  <script defer src="assets/board.js?v=5"></script>
+  <script defer src="assets/projects.js?v=4"></script>
+  <script defer src="assets/matching.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="assets/lemma.svg" width="44" height="44" alt="">Lemma</a>
+      <a class="projects-link" href="#projects" id="all-projects">Projects</a>
+      <button id="saved" data-icon="bookmark" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+      <a class="mentors-link" href="#mentors">For mentors <span aria-hidden="true">↘</span></a>
+    </nav>
+    <div class="wrap hero">
+      <div>
+        <h1>Theoretical AI safety<br>research <i>projects</i></h1>
+        <p class="lede">Find a mentor who shares your research interests.</p>
+        <p class="stats"><span><b id="mm-n-projects"></b> projects</span><span><b id="mm-n-mentors"></b> mentors</span><span><b id="mm-n-areas"></b> research areas</span></p>
+      </div>
+      <div class="board">
+        <canvas width="1100" height="652" role="img" aria-label="Mathematical lemma"></canvas>
+        <button type="button" aria-label="Pause chalkboard">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/><path d="M4 2l9 6-9 6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="projects" class="wrap" tabindex="-1">
+    <div class="catalog">
+      <aside>
+        <button id="toggle" aria-controls="mm-filters" aria-expanded="false">Filters <span>+</span></button>
+        <form id="mm-filters" aria-label="Filter projects">
+          <div class="mm-group">
+            <label class="mm-label mono" for="mm-q">Search</label>
+            <div class="mm-search" data-icon="search">
+              <input type="search" id="mm-q" placeholder="Topic or mentor" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mm-group">
+            <p class="mm-label mono" id="mm-cats-label">Subject area</p>
+            <div class="mm-cats" id="mm-cats" role="group" aria-labelledby="mm-cats-label"></div>
+          </div>
+
+          <div class="mm-group">
+            <p class="mm-label mono">Availability</p>
+            <label class="mm-sub" for="mm-hours">Hours per week</label>
+            <select class="mm-select" id="mm-hours" name="hours">
+              <option value="0">Any number of hours</option>
+              <option value="5">Up to 5 hrs/week</option>
+              <option value="10">Up to 10 hrs/week</option>
+              <option value="15">Up to 15 hrs/week</option>
+              <option value="20">Up to 20 hrs/week</option>
+              <option value="30">Up to 30 hrs/week</option>
+              <option value="40">Up to 40 hrs/week</option>
+            </select>
+            <label class="mm-sub" for="mm-involvement">Mentor involvement</label>
+            <select class="mm-select" id="mm-involvement" name="involvement">
+              <option value="">Any level</option>
+            </select>
+          </div>
+
+          <div class="mm-group">
+            <p class="mm-label mono" id="mm-loc-label">Location</p>
+            <div class="mm-checks" role="group" aria-labelledby="mm-loc-label">
+              <label class="mm-check"><input type="checkbox" name="location" value="online"><span>Online</span></label>
+              <label class="mm-check"><input type="checkbox" name="location" value="cambridge"><span>In Cambridge</span></label>
+            </div>
+          </div>
+
+          <div class="mm-foot">
+            <button type="button" id="mm-export" data-icon="download">Export CSV</button>
+            <button type="button" id="mm-copy-prompt" data-icon="copy" title="Paste this prompt into an AI assistant to compare projects"><span data-label>Copy AI prompt</span></button>
+          </div>
+        </form>
+      </aside>
+      <section class="results" aria-label="Projects">
+        <div class="toolbar">
+          <div role="status" id="mm-status-text"></div>
+          <button type="button" id="mm-clear" hidden>Clear filters</button>
+          <select id="sort" aria-label="Sort projects">
+            <option value="default">Default order</option>
+            <option value="hours">Fewest hours</option>
+            <option value="recent">Newest first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+        <div id="mm-list">
+          <p id="mm-empty" hidden></p>
+        </div>
+        <noscript>Enable JavaScript to browse projects.</noscript>
+      </section>
+    </div>
+  </main>
+  <footer id="mentors">
+    <section class="wrap">
+      <h2>For mentors</h2>
+      <div><p>What question would you like to work on with a mentee? Write to us with a short description and the background they’ll need.</p>
+      <a href="mailto:cat.alignment@gmail.com?subject=Lemma%20project%20proposal">Propose a project ↗</a></div>
+    </section>
+    <div class="wrap credits"><a class="brand" href="./"><img src="assets/lemma.svg" alt="" width="36" height="36">Lemma</a><a href="https://cat-alignment.com/">Cambridge Alignment Theory ↗</a></div>
+  </footer>
+  <dialog id="mm-dialog" aria-labelledby="mm-d-title">
+    <button type="button" id="mm-d-close" aria-label="Close" data-icon="close" data-icon-size="22"></button>
+    <div id="mm-sheet"></div>
+  </dialog>
+</body>
+</html>
