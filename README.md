@@ -1,4 +1,4 @@
-# Lemma Safety
+# LEMMA Safety
 
 A static directory of mentored projects in theoretical AI safety, adapted from [Cambridge Alignment Theory](https://cat-alignment.com/mentor-mentee-matching/).
 

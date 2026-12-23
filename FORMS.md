@@ -8,7 +8,7 @@
 | `assets/forms.js` | Draws the forms, checks the answers, sends them |
 | `assets/forms.css` | Styles, loaded after the existing `site.css` |
 
-**Status: beta.** Both forms can be filled in and check their answers, but nothing is sent or stored. Nothing on the site links to them yet.
+**Status: beta.** Both forms can be filled in and check their answers, but nothing is sent or stored. The home page links to both.
 
 ## To do: connect Supabase
 
@@ -40,7 +40,7 @@ Before opening
 - [ ] Write a privacy notice and set `privacyUrl` and `contact` in `assets/form-fields.js`
 - [ ] Decide whether to accept people under 18
 - [ ] Remove the "Beta" label and the `noindex` line from `join.html` and `propose.html`
-- [ ] Link to both pages from `index.html`, and replace the "Propose a project" email link
+- [ ] Once the forms are connected, remove the "Write to us" email link from the bottom of `index.html` if it’s no longer needed
 - [ ] When the first project outside the five subject areas is ready, add `{ id: "other", name: "Other", icon: "info" }` to `categories`
 
 ### Who can see what
