@@ -22,7 +22,7 @@ header,footer{background:#111;color:white;position:relative;isolation:isolate}
 header:after,footer:after{position:absolute;content:"";inset:0;background:url(dust.svg);opacity:.13;pointer-events:none;z-index:-1}
 nav,.credits{display:flex;align-items:center;gap:34px;height:82px;font-size:15px}
 nav{border-bottom:1px solid #ffffff35}
-.brand{display:inline-flex;gap:10px;align-items:center;font:500 34px/1 var(--serif);letter-spacing:-1.7px;margin-right:auto}
+.brand{display:inline-flex;gap:10px;align-items:center;font:500 34px/1 var(--serif);letter-spacing:-.5px;margin-right:auto}
 .brand:hover{text-decoration:none}
 #saved:hover,.projects-link:hover,.mentors-link:hover{color:#ccc}
 #saved[aria-pressed=true] svg,.mm-bm[aria-pressed=true] svg{fill:currentColor}

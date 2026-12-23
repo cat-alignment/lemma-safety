@@ -291,7 +291,7 @@
   });
 
   const prompt = () => [
-    "Help me compare these example projects from Lemma Safety. Ask about my background and available time before recommending a project. Explain which skills I would need.",
+    "Help me compare these example projects from LEMMA Safety. Ask about my background and available time before recommending a project. Explain which skills I would need.",
     "",
     ...shown.map(
       (p, i) => `${i + 1}. ${p.title} (${p.areas.join(", ")}; ${p.hours}+ hrs/week). ${p.summary}`
@@ -342,7 +342,7 @@
     };
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${byId[id].title} · Lemma Safety`, url });
+        await navigator.share({ title: `${byId[id].title} · LEMMA Safety`, url });
         return;
       } catch (e) {
         if (e.name === "AbortError") return;
@@ -418,7 +418,7 @@
     const p = byId[id];
     if (!p) return;
     render(p);
-    document.title = `${p.title} · Lemma Safety`;
+    document.title = `${p.title} · LEMMA Safety`;
     if (push && currentId() !== id) {
       history.pushState({ project: id }, "", `?project=${encodeURIComponent(id)}`);
       pushed = true;
