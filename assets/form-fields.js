@@ -19,7 +19,8 @@
   /* ---------- Settings: fill these in before launch ---------- */
 
   const settings = {
-    // Where answers are sent (your backend, or a form service). Blank: nothing is sent.
+    // TODO: connect Supabase (see the to-do list in FORMS.md).
+    // Where answers are sent. Blank: the form is a beta, and nothing is sent.
     endpoint: "",
     // Address of your privacy notice.
     privacyUrl: "",

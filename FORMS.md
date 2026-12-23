@@ -8,18 +8,48 @@
 | `assets/forms.js` | Draws the forms, checks the answers, sends them |
 | `assets/forms.css` | Styles, loaded after the existing `site.css` |
 
-## Before opening them
+**Status: beta.** Both forms can be filled in and check their answers, but nothing is sent or stored. Nothing on the site links to them yet.
 
-Nothing links to the two pages yet, and nothing is sent until step 1 is done.
+## To do: connect Supabase
 
-1. In `assets/form-fields.js`, fill in `settings`:
-   - `endpoint`: the address answers are posted to
-   - `contact`: an address for questions and data requests. Until this is set, no address is shown.
-   - `privacyUrl`: your privacy notice
-2. In `index.html`, link to `join.html` and change the "Propose a project" link from the email address to `propose.html`.
-3. When the first project outside the five subject areas is ready, add this to `categories` in `assets/projects.js`:
-   `{ id: "other", name: "Other", icon: "info" }`
-4. Remove the `noindex` line from both pages.
+Set up
+
+- [ ] Create a Supabase project in the London region, under a shared account rather than one person's
+- [ ] Move to a paid plan before real people sign up, because free projects can pause when they're quiet
+- [ ] Decide how long to keep profiles, proposals and CVs, and delete old ones on a schedule
+
+Store the answers
+
+- [ ] Tables for profiles, proposals and applications. Keep `name`, `email`, `institution` and the written "About you" answers in a separate table from the match summary.
+- [ ] A private storage bucket for CVs, opened only through links that expire
+- [ ] Row Level Security on every table, following "Who can see what" below
+- [ ] A function that receives the forms, checks the answers again, limits file size and type, and discards spam (`_gotcha`)
+- [ ] Set `endpoint` in `assets/form-fields.js` to that function's address. This also hides the beta notice.
+- [ ] Test the access rules by signing in as each kind of person
+
+Accounts and matching
+
+- [ ] Sign-in by emailed link, once the LEMMA team approves an account
+- [ ] Let people edit their profile, and ask for the missing parts before their first application
+- [ ] Matching, using the rules at the end of this file
+- [ ] Emails about matching projects, only for people who ticked the box
+- [ ] Load published projects from Supabase instead of `assets/projects.js`
+
+Before opening
+
+- [ ] Write a privacy notice and set `privacyUrl` and `contact` in `assets/form-fields.js`
+- [ ] Decide whether to accept people under 18
+- [ ] Remove the "Beta" label and the `noindex` line from `join.html` and `propose.html`
+- [ ] Link to both pages from `index.html`, and replace the "Propose a project" email link
+- [ ] When the first project outside the five subject areas is ready, add `{ id: "other", name: "Other", icon: "info" }` to `categories`
+
+### Who can see what
+
+| What | Who |
+|---|---|
+| Published projects | Everyone |
+| Match summary, listed at the end of this file | The LEMMA team and proposers whose projects match |
+| Name, email, institution, "About you" answers and CV | The LEMMA team, and proposers the person applies to |
 
 This repository is public. Never save applications, CVs or secret keys in it.
 

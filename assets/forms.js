@@ -344,11 +344,12 @@ ${def.sections
         return;
       }
       const data = record();
+      // TODO: once Supabase is connected, this branch is only used for testing.
       if (!settings.endpoint) {
         finish(
-          "Nothing was sent, because this form isn’t connected yet",
-          "All the answers passed the checks. Set <code>endpoint</code> in <code>form-fields.js</code> to start receiving them.",
-          `<details class="eg" open><summary>What would be sent</summary><pre></pre></details><p><button type="button" class="button" data-back>Back to the form</button></p>`
+          "This form is in beta, so nothing was sent",
+          "Your answers passed all the checks. They’re still saved in this browser.",
+          `<details class="eg"><summary>What would be sent</summary><pre></pre></details><p><button type="button" class="button" data-back>Back to the form</button></p>`
         );
         form.querySelector("pre").textContent = JSON.stringify(data, null, 2);
         form.querySelector("[data-back]").addEventListener("click", () => { cv = {}; start(); form.scrollIntoView(); });
@@ -382,5 +383,6 @@ ${def.sections
     form.lemma = { fill: (x) => { v = { ...defaults(), ...x }; save(); start(); } };
   };
 
+  document.querySelectorAll("[data-beta]").forEach((n) => { n.hidden = !!settings.endpoint; });
   document.querySelectorAll("form[data-form]").forEach(mount);
 })();

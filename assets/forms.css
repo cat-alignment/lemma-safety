@@ -4,6 +4,9 @@ html{scroll-padding-top:20px}
 .fhead h1{margin-bottom:14px}
 .fhead .lede{max-width:56ch}
 nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.betatag{display:inline-block;vertical-align:middle;margin-left:.3em;padding:6px 10px;border:1px solid #ffffff80;border-radius:6px;font:500 15px/1 Geist,Arial,sans-serif;letter-spacing:0}
+.beta{background:#ffe98a;color:#151515;font-size:15px}
+.beta p{padding-block:12px}
 main.forms{padding-bottom:80px}
 .fields{max-width:720px;min-width:0}
 .fields a,.result a{text-decoration:underline;text-underline-offset:3px}
