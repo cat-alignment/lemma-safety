@@ -13,7 +13,7 @@
                   and what the mentee will do
     hours         minimum hours per week for a mentee
     involvement   one of `involvement` below
-    inCambridge   true if the project can be done in person in Cambridge
+    inPerson      true if the project can be done in person
     online        true if the project can be done online
     recent        true shows "Recently added"
     host          optional: an organisation hosting the project
@@ -51,7 +51,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "2–3 mentees",
       location: "Cambridge or online",
-      inCambridge: true,
+      inPerson: true,
       online: true,
       recent: true,
       about: [
@@ -76,7 +76,7 @@ window.LEMMA_MATCHING = {
       involvement: "Detailed guidance (2+ hours/week)",
       team: "2 mentees",
       location: "Online",
-      inCambridge: false,
+      inPerson: false,
       online: true,
       recent: false,
       about: [
@@ -100,7 +100,7 @@ window.LEMMA_MATCHING = {
       involvement: "Detailed guidance (2+ hours/week)",
       team: "2–3 mentees",
       location: "Cambridge or online",
-      inCambridge: true,
+      inPerson: true,
       online: true,
       recent: true,
       about: [
@@ -122,7 +122,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "1–2 mentees",
       location: "Cambridge",
-      inCambridge: true,
+      inPerson: true,
       online: false,
       recent: false,
       about: [
@@ -144,7 +144,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "2 mentees",
       location: "Online",
-      inCambridge: false,
+      inPerson: false,
       online: true,
       recent: false,
       about: [
@@ -166,7 +166,7 @@ window.LEMMA_MATCHING = {
       involvement: "Occasional guidance",
       team: "1–2 mentees",
       location: "Online",
-      inCambridge: false,
+      inPerson: false,
       online: true,
       recent: false,
       about: [
@@ -188,7 +188,7 @@ window.LEMMA_MATCHING = {
       involvement: "Work together (5+ hours/week)",
       team: "2 mentees",
       location: "Cambridge or online",
-      inCambridge: true,
+      inPerson: true,
       online: true,
       recent: true,
       about: [
@@ -210,7 +210,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "1–2 mentees",
       location: "Cambridge",
-      inCambridge: true,
+      inPerson: true,
       online: false,
       recent: false,
       about: [
@@ -234,7 +234,7 @@ window.LEMMA_MATCHING = {
       involvement: "Detailed guidance (2+ hours/week)",
       team: "3 mentees",
       location: "Online",
-      inCambridge: false,
+      inPerson: false,
       online: true,
       recent: true,
       about: [
@@ -256,7 +256,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "2–3 mentees",
       location: "Cambridge or online",
-      inCambridge: true,
+      inPerson: true,
       online: true,
       recent: false,
       about: [
@@ -278,7 +278,7 @@ window.LEMMA_MATCHING = {
       involvement: "Guidance (1+ hour/week)",
       team: "1–2 mentees",
       location: "Online",
-      inCambridge: false,
+      inPerson: false,
       online: true,
       recent: false,
       about: [

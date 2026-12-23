@@ -1,0 +1,114 @@
+/* LEMMA forms. Loads after site.css and reuses its fonts, colours, .catalog, .button and card styles. */
+html{scroll-padding-top:20px}
+.fhead{padding-block:46px 50px}
+.fhead h1{margin-bottom:14px}
+.fhead .lede{max-width:56ch}
+nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+main.forms{padding-bottom:80px}
+.fields{max-width:720px;min-width:0}
+.fields a,.result a{text-decoration:underline;text-underline-offset:3px}
+
+/* Section list */
+.steps{position:sticky;top:24px;align-self:start}
+.steps ul{list-style:none;margin:0;padding:0}
+.steps a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 11px;border-radius:5px;font-size:15px;line-height:1.35;color:#333}
+.steps a:hover{background:#f2f2f2;text-decoration:none}
+.steps small{font-size:13px;color:var(--muted);white-space:nowrap}
+.steps .done small{color:#151515;font-weight:550}
+
+/* Sections and questions */
+.req{color:var(--muted);font-size:15px;margin-bottom:34px}
+.sec{border-top:1px solid #222;padding:26px 0 50px;outline:none}
+.sec h2{font-size:clamp(27px,2.45vw,34px);font-weight:480;margin-bottom:10px}
+.intro{color:#474747;max-width:66ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin-top:26px;align-items:start}
+.f{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
+.f.half{grid-column:auto}
+.lab{display:block;padding:0;font-size:16px;font-weight:560;line-height:1.35;letter-spacing:-.01em}
+.maybe{font:400 14px/1 Geist,Arial,sans-serif;letter-spacing:0;color:var(--muted);margin-left:4px}
+.hint,.note{color:var(--muted);font-size:15px;line-height:1.45;margin-top:3px}
+.ctl{margin-top:9px}
+.half .hint{min-height:1.45em}
+.fields input:not([type=radio]):not([type=checkbox]):not([type=file]),.fields textarea,.fields select{display:block;width:100%;min-height:46px;border:1px solid #8c8c8c;border-radius:6px;padding:10px 12px;font:16px/1.45 Geist,Arial,sans-serif;color:var(--ink);background-color:#fff}
+.fields textarea{resize:vertical}
+.fields input[type=date]{appearance:none;-webkit-appearance:none}
+.fields select{background-position:right 12px center;padding-right:36px;text-overflow:ellipsis}
+.fields ::placeholder{color:#757575;opacity:1}
+.fields input:focus-visible,.fields textarea:focus-visible,.fields select:focus-visible{outline:2px solid #151515;outline-offset:1px}
+.fields input[type=file]{font-size:15px;max-width:100%}
+.fields input[type=file]::file-selector-button{font:inherit;padding:10px 14px;margin-right:12px;border:1px solid #8c8c8c;border-radius:6px;background:#fff;cursor:pointer}
+
+/* Choices */
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.tall{display:grid;gap:8px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 14px 9px 12px;border:1px solid #b9b9b9;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.5}
+.opt:hover{border-color:#151515}
+.opt input{flex:none;margin:2.5px 0 0;width:18px;height:18px;accent-color:#111}
+.opt small{display:block;font-size:14px;color:var(--muted)}
+.opt:has(:checked){border-color:#151515;box-shadow:inset 0 0 0 1px #151515;background:#f5f5f5}
+.opt:has(:focus-visible){outline:2px dashed #151515;outline-offset:2px}
+.opt input:focus-visible{outline:none}
+.otherbox{display:block;margin-top:12px;max-width:420px;font-size:15px}
+.otherbox span,.row label span{display:block;font-size:14px;color:#474747;margin-bottom:4px}
+
+/* Lists people can add to */
+.row{display:flex;gap:10px;align-items:flex-end;margin-bottom:12px}
+.row label{flex:1 1 0;min-width:0}
+.row .narrow{flex:0 0 110px}
+.row .wide{flex:2 1 0}
+.row .link{min-height:46px}
+.link{text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:32px}
+
+/* Help and problems */
+.under{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 20px;margin-top:7px;font-size:14px;color:var(--muted)}
+.count{margin-left:auto}
+.count.over,.err{color:#a3231b}
+.err{margin-top:7px;font-size:15px;font-weight:520}
+.bad input:not([type=radio]):not([type=checkbox]),.bad textarea,.bad select,.bad .opt{border-color:#a3231b!important}
+.eg{flex:1 1 60%}
+.eg summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:max-content}
+.eg p{margin-top:8px;padding:12px 14px;background:#f5f5f5;border-radius:6px;color:#333;font-size:15px}
+.eg pre{overflow:auto;max-height:420px;padding:16px;background:#f5f5f5;border-radius:6px;color:#222;font:13px/1.5 var(--mono)}
+.guide{background:#171717;color:#e6e6e6;border-radius:6px;padding:22px 24px;font-size:15px}
+.guide h3{font:480 22px/1.2 var(--serif);letter-spacing:-.02em;color:#fff}
+.guide p{margin-top:10px}
+.guide b{color:#fff;font-weight:560}
+.problems{border:1px solid #a3231b;border-radius:6px;padding:18px 20px;margin-bottom:22px}
+.problems h3{font-size:17px}
+.problems ul{margin:8px 0 0;padding-left:20px}
+.trap{position:absolute;left:-9999px}
+
+/* Last section */
+.who{border-top:1px solid var(--line);margin-bottom:16px}
+.who div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.who dt{font-size:15px;font-weight:560;color:var(--ink)}
+.who dd,.f>p{font-size:15px;color:#474747}
+.f>p+p{margin-top:10px}
+.f>p.lab{font-size:16px;color:var(--ink)}
+.f>p.err{color:#a3231b}
+.card{margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:24px}
+.card .mm-title{font-family:var(--serif);line-height:1.12;letter-spacing:-.035em;padding-right:0;overflow-wrap:anywhere}
+.card .topic{padding-right:0}
+.blank{color:#757575}
+.sendbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;border-top:1px solid #222;padding-top:26px}
+.sendbar .button{margin:0;min-height:48px;padding-inline:24px}
+.sendbar .left{color:var(--muted);font-size:15px}
+.button:hover{color:#fff;background:#333}
+.result{max-width:720px;margin-top:44px;outline:none}
+.result p{margin:14px 0}
+
+@media(max-width:760px){
+.fhead{padding-block:32px 36px}
+.steps{display:none}
+.formgrid{margin-top:28px}
+}
+@media(max-width:560px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.half .hint{min-height:0}
+.row{flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.row label,.row .narrow,.row .wide{flex:1 1 100%}
+.who div{grid-template-columns:minmax(0,1fr);gap:2px}
+.card{padding:18px}
+}
+
+.brand{letter-spacing:-.5px}
