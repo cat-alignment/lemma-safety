@@ -154,7 +154,7 @@
     (!state.hours || p.hours <= state.hours) &&
     (!state.involvement || p.involvement === state.involvement) &&
     (state.location !== "online" || p.online) &&
-    (state.location !== "cambridge" || p.inCambridge) &&
+    (state.location !== "inperson" || p.inPerson) &&
     state.q.split(/\s+/).every((word) => haystack[p.id].includes(word));
 
   const filtersActive = () =>

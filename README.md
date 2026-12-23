@@ -12,4 +12,6 @@ Set the application URL and switch `applications.open` to true. Update the metad
 
 Visitors save projects in their own browser. The CSV and AI prompt use the visible results. Visitors choose where to paste the prompt.
 
+`join.html` and `propose.html` are beta versions of the account and project forms. They don’t send anything yet. [FORMS.md](FORMS.md) has the to-do list for connecting Supabase.
+
 The site serves Geist, Source Serif 4 and Caveat locally under the licences in `assets/`.
