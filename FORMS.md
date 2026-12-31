@@ -39,9 +39,9 @@ Before opening
 
 - [ ] Write a privacy notice and set `privacyUrl` and `contact` in `assets/form-fields.js`
 - [ ] Decide whether to accept people under 18
-- [ ] Remove the "Beta" label and the `noindex` line from `join.html` and `propose.html`
+- [ ] Remove the `noindex` line from `join.html` and `propose.html`
 - [ ] Once the forms are connected, remove the "Write to us" email link from the bottom of `index.html` if it’s no longer needed
-- [ ] When the first project outside the five subject areas is ready, add `{ id: "other", name: "Other", icon: "info" }` to `categories`
+- [ ] When the first project outside the five subject areas is ready, add `{ id: "other", name: "Other" }` to `categories`
 
 ### Who can see what
 

@@ -25,11 +25,11 @@ window.LEMMA_MATCHING = {
   applications: { open: false, url: "", note: "Applications are closed." },
 
   categories: [
-    { id: "game", name: "Game theory & protocols", icon: "game" },
-    { id: "learning", name: "Learning theory", icon: "learning" },
-    { id: "agents", name: "Agent foundations", icon: "agents" },
-    { id: "estimation", name: "Mechanistic estimation", icon: "estimation" },
-    { id: "interp", name: "Interpretability", icon: "interp" },
+    { id: "game", name: "Game theory & protocols" },
+    { id: "learning", name: "Learning theory" },
+    { id: "agents", name: "Agent foundations" },
+    { id: "estimation", name: "Mechanistic estimation" },
+    { id: "interp", name: "Interpretability" },
   ],
 
   involvement: [

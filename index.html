@@ -8,11 +8,11 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/lemma.svg">
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=8">
   <script defer src="assets/lemmas.js?v=3"></script>
   <script defer src="assets/board.js?v=6"></script>
-  <script defer src="assets/projects.js?v=5"></script>
-  <script defer src="assets/matching.js?v=3"></script>
+  <script defer src="assets/projects.js?v=6"></script>
+  <script defer src="assets/matching.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -21,15 +21,14 @@
       <a class="brand" href="./"><img src="assets/lemma.svg" width="44" height="44" alt="">LEMMA</a>
       <a class="projects-link" href="#projects" id="all-projects">Projects</a>
       <button id="saved" data-icon="bookmark" aria-pressed="false">Saved <span id="saved-count">0</span></button>
-      <a class="propose-link" href="propose.html">Propose<span class="wide"> a project</span></a>
-      <a class="navcta" href="join.html">Join</a>
+      <a href="propose.html">Propose<span class="wide"> a project</span></a>
+      <a href="join.html">Join</a>
     </nav>
     <div class="wrap hero">
       <div>
         <h1>Theoretical AI safety<br>research projects</h1>
         <p class="lede">Find a mentor who shares your research interests.</p>
         <p class="actions"><a class="cta" href="join.html">Join LEMMA</a><a class="cta cta--line" href="propose.html">Propose a project</a></p>
-        <p class="stats"><span><b id="mm-n-projects"></b> projects</span><span><b id="mm-n-mentors"></b> mentors</span><span><b id="mm-n-areas"></b> research areas</span></p>
       </div>
       <div class="board">
         <canvas width="1100" height="652" role="img" aria-label="Mathematical lemma"></canvas>
@@ -42,44 +41,47 @@
   <main id="projects" class="wrap" tabindex="-1">
     <div class="catalog">
       <aside>
-        <button id="toggle" aria-controls="mm-filters" aria-expanded="false">Filters <span>+</span></button>
+        <button id="toggle" aria-controls="mm-filters" aria-expanded="false">Filters <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
         <form id="mm-filters" aria-label="Filter projects">
           <div class="mm-group">
-            <label class="mm-label mono" for="mm-q">Search</label>
+            <label class="mm-label" for="mm-q">Search</label>
             <div class="mm-search" data-icon="search">
               <input type="search" id="mm-q" placeholder="Topic or mentor" autocomplete="off">
             </div>
           </div>
 
           <div class="mm-group">
-            <p class="mm-label mono" id="mm-cats-label">Subject area</p>
+            <p class="mm-label" id="mm-cats-label">Subject area</p>
             <div class="mm-cats" id="mm-cats" role="group" aria-labelledby="mm-cats-label"></div>
           </div>
 
           <div class="mm-group">
-            <p class="mm-label mono">Availability</p>
-            <label class="mm-sub" for="mm-hours">Hours per week</label>
+            <label class="mm-label" for="mm-hours">Hours per week</label>
             <select class="mm-select" id="mm-hours" name="hours">
-              <option value="0">Any number of hours</option>
-              <option value="5">Up to 5 hrs/week</option>
-              <option value="10">Up to 10 hrs/week</option>
-              <option value="15">Up to 15 hrs/week</option>
-              <option value="20">Up to 20 hrs/week</option>
-              <option value="30">Up to 30 hrs/week</option>
-              <option value="40">Up to 40 hrs/week</option>
+              <option value="0">Any</option>
+              <option value="5">Up to 5</option>
+              <option value="10">Up to 10</option>
+              <option value="15">Up to 15</option>
+              <option value="20">Up to 20</option>
+              <option value="30">Up to 30</option>
+              <option value="40">Up to 40</option>
             </select>
-            <label class="mm-sub" for="mm-involvement">Mentor involvement</label>
+          </div>
+
+          <div class="mm-group">
+            <label class="mm-label" for="mm-involvement">Mentor involvement</label>
             <select class="mm-select" id="mm-involvement" name="involvement">
               <option value="">Any level</option>
             </select>
           </div>
 
           <div class="mm-group">
-            <p class="mm-label mono" id="mm-loc-label">Location</p>
-            <div class="mm-checks" role="group" aria-labelledby="mm-loc-label">
-              <label class="mm-check"><input type="checkbox" name="location" value="online"><span>Online</span></label>
-              <label class="mm-check"><input type="checkbox" name="location" value="inperson"><span>In person</span></label>
-            </div>
+            <label class="mm-label" for="mm-location">Location</label>
+            <select class="mm-select" id="mm-location" name="location">
+              <option value="">Any</option>
+              <option value="online">Online</option>
+              <option value="inperson">In person</option>
+            </select>
           </div>
 
           <div class="mm-foot">
@@ -110,7 +112,7 @@
     <section class="wrap">
       <h2>For mentors</h2>
       <div><p>What question would you like to work on with a mentee? Write to us with a short description and the background they’ll need.</p>
-      <a href="propose.html">Propose a project</a> &nbsp;·&nbsp; <a href="mailto:cat.alignment@gmail.com?subject=LEMMA%20project%20proposal">Write to us ↗</a></div>
+      <p class="links"><a href="propose.html">Propose a project</a><a href="mailto:cat.alignment@gmail.com?subject=LEMMA%20project%20proposal">Write to us</a></p></div>
     </section>
     <div class="wrap credits"><a class="brand" href="./"><img src="assets/lemma.svg" alt="" width="36" height="36">LEMMA</a><a href="https://cat-alignment.com/">Cambridge Alignment Theory ↗</a></div>
   </footer>

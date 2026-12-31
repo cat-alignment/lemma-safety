@@ -162,7 +162,6 @@
       {
         id: "fit",
         title: "What you’d like to work on",
-        intro: "We use these answers to find projects that fit.",
         fields: [
           {
             id: "seeking", type: "checks", label: "Who are you looking for?", hint: "Choose any that apply.", tall: true,
@@ -295,8 +294,8 @@
           },
           { id: "min", type: "number", label: "How many people, at least?", min: 1, max: 20, half: true },
           { id: "max", type: "number", label: "And at most?", min: 1, max: 20, half: true, check: (v) => (+v.max < +v.min ? "This is lower than the smallest number" : "") },
-          { id: "comentors", type: "rows", optional: true, label: "Co-mentors", hint: "Anyone supervising with you.", cols: [{ id: "name", label: "Name", need: true }, { id: "affiliation", label: "Institution" }, { id: "role", label: "Role" }], add: "Add a co-mentor", limit: 4 },
-          { id: "host", type: "text", optional: true, label: "Host organisation", hint: "If a lab or organisation is hosting the project." },
+          { id: "comentors", type: "rows", optional: true, label: "Co-mentors", cols: [{ id: "name", label: "Name", need: true }, { id: "affiliation", label: "Institution" }, { id: "role", label: "Role" }], add: "Add a co-mentor", limit: 4 },
+          { id: "host", type: "text", optional: true, label: "Host organisation" },
           {
             id: "thesis", type: "radio", optional: true, label: "Could this be someone’s thesis or dissertation?", when: (v) => has(v.applicants, "student") || has(v.applicants, "junior"),
             opts: [["yes", "Yes"], ["maybe", "Possibly, if their department agrees"], ["no", "No"]],
@@ -460,21 +459,19 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
     };
   };
 
-  const ico = (d) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${d}</svg>`;
   function card(v) {
     const p = toProject(v);
     const blank = (t) => `<span class="blank">${t}</span>`;
-    const topic = p.categories.map((c) => (c === "other" && v.areas_other ? v.areas_other : nameOf(AREAS, c))).join(" · ");
+    const topic = p.categories.map((c) => (c === "other" && v.areas_other ? v.areas_other : nameOf(AREAS, c))).filter(Boolean);
     const names = p.mentors.map((m) => m.name).filter(Boolean).map(esc).join(" &amp; ");
     const orgs = [...new Set(p.mentors.map((m) => m.affiliation).filter(Boolean))].map(esc).join(", ");
     return `<p class="lab">How it will look on the board</p><div class="card">
-<p class="topic">${esc(topic) || blank("Subject area")}</p>
 <p class="mm-title">${esc(p.title) || blank("Your title")}</p>
 <p class="mm-abs">${esc(p.summary) || blank("Your summary")}</p>
-<div class="details"><span class="mm-who"><span>${names || blank("Your name")}</span>${orgs ? ` · ${orgs}` : ""}</span>
-<span>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>')}${p.hours ? p.hours + "+ hrs/week" : blank("Hours")}</span>
-<span>${ico('<path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>')}${esc(p.location) || blank("Location")}</span>
-${p.stipend ? "<span>Stipend planned</span>" : ""}</div></div>`;
+<div class="details"><div><b>${names || blank("Your name")}</b>${orgs ? `<span>${orgs}</span>` : ""}</div>
+<div>${topic.map((t) => `<span>${esc(t)}</span>`).join("") || blank("Subject area")}</div>
+<div>${esc(p.location) || blank("Location")}</div>
+<div><span>${p.hours ? p.hours + "+ hours/week" : blank("Hours")}</span>${p.stipend ? "<span>Stipend planned</span>" : ""}</div></div></div>`;
   }
 
   window.LEMMA_FORMS = { settings, forms: { join, propose }, toProject, esc };

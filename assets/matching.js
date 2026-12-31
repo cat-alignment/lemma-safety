@@ -21,20 +21,11 @@
     `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${ICONS[name] || ""}</svg>`;
 
   const ICONS = {
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
-    pin: '<path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>',
 
-    all: '<rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/>',
-    game: '<circle cx="12" cy="5.5" r="2"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M11.2 7.3 6.8 16.7M12.8 7.3l4.4 9.4"/>',
-    learning: '<path d="M4 4v16h16"/><path d="M7 7.5c1.6 7 3 7.6 4.6 3.6 1.5-3.6 2.6 4 8.4 4.6"/>',
-    agents: '<circle cx="12" cy="12" r="3.25"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
-    estimation: '<path d="M4.5 9.5c2.5-3 5-3 7.5 0s5 3 7.5 0"/><path d="M4.5 15.5c2.5-3 5-3 7.5 0s5 3 7.5 0"/>',
-    interp: '<path d="M2.75 12S6 5.75 12 5.75 21.25 12 21.25 12 18 18.25 12 18.25 2.75 12 2.75 12Z"/><circle cx="12" cy="12" r="2.5"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
     bookmark: '<path d="M6.25 3.75h11.5v16.5L12 16.1l-5.75 4.15z"/>',
     download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14"/>',
     copy: '<rect x="8.5" y="8.5" width="11" height="11"/><path d="M5.5 15.5h-1v-11h11v1"/>',
-    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     share: '<path d="M12 14.5v-11m0 0-3.75 3.75M12 3.5l3.75 3.75"/><path d="M8 10.25H5.75v10h12.5v-10H16"/>',
   };
@@ -66,27 +57,13 @@
     location: "",
   };
 
-  const tally = (key) => {
-    const counts = new Map();
-    projects.forEach((p) => (p[key] || []).forEach((v) => counts.set(v, (counts.get(v) || 0) + 1)));
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  };
-  const areaCounts = tally("areas");
-  const mentorNames = new Set(projects.flatMap((p) => p.mentors.map((m) => m.name)));
-
-  /* ---------- Opening figures ---------- */
-
-  $("#mm-n-projects").textContent = projects.length;
-  $("#mm-n-mentors").textContent = mentorNames.size;
-  $("#mm-n-areas").textContent = areaCounts.length;
-
   /* ---------- Filters ---------- */
 
-  const cats = [{ id: "all", name: "All subjects", icon: "all" }, ...data.categories];
+  const cats = [{ id: "all", name: "All subjects" }, ...data.categories];
   $("#mm-cats").innerHTML = cats
     .map((c) => {
       const n = c.id === "all" ? projects.length : projects.filter((p) => p.categories.includes(c.id)).length;
-      return `<button type="button" class="mm-cat" data-cat="${esc(c.id)}" aria-pressed="${c.id === "all"}">${icon(c.icon)}<span>${esc(c.name)}</span><span class="mm-count">${n}</span></button>`;
+      return `<button type="button" class="mm-cat" data-cat="${esc(c.id)}" aria-pressed="${c.id === "all"}"><span>${esc(c.name)}</span><span class="mm-count">${n}</span></button>`;
     })
     .join("");
 
@@ -97,19 +74,14 @@
 
   /* ---------- List ---------- */
 
-  // Initials of the first and last words: "Ada Lovelace" gives AL.
-  const initial = (s) => {
-    const words = (s || "?").trim().split(/\s+/);
-    const letters = words.length > 1 ? words[0].charAt(0) + words[words.length - 1].charAt(0) : words[0].charAt(0);
-    return letters.toUpperCase();
-  };
+  const hours = (p) => `${p.hours}+ hours/week`;
 
   const whoLine = (p) => {
-    if (p.teamLed && p.host) return `Supervised by the ${esc(p.host)} team`;
+    if (p.teamLed && p.host) return `<b>${esc(p.host)} team</b>`;
     if (!p.mentors.length) return "Mentor to be confirmed";
     const names = p.mentors.map((m) => esc(m.name)).join(" &amp; ");
     const orgs = [...new Set(p.mentors.map((m) => m.affiliation).filter(Boolean))].map(esc).join(", ");
-    return `<span>${names}</span>${orgs ? ` · ${orgs}` : ""}`;
+    return `<b>${names}</b>${orgs ? `<span>${orgs}</span>` : ""}`;
   };
 
   const bmButton = (p) =>
@@ -122,14 +94,13 @@
       .map(
         (p) => `<article class="mm-item" data-id="${esc(p.id)}">
   <div class="entry">
-    <p class="topic">${esc(p.categories.map(c => catName[c]).join(" · "))}</p>
     <h2 class="mm-title"><a href="?project=${encodeURIComponent(p.id)}">${esc(p.title)}</a></h2>
     <p class="mm-abs">${esc(p.summary)}</p>
     <div class="details">
-      <span class="mm-who">${whoLine(p)}</span>
-      <span>${icon("clock",16)}${p.hours}+ hrs/week</span>
-      <span>${icon("pin",16)}${esc(p.location)}</span>
-      ${p.stipend ? '<span>Stipend planned</span>' : ''}
+      <div>${whoLine(p)}</div>
+      <div>${p.categories.map((c) => `<span>${esc(catName[c])}</span>`).join("")}</div>
+      <div>${esc(p.location)}</div>
+      <div><span>${hours(p)}</span>${p.stipend ? "<span>Stipend planned</span>" : ""}</div>
     </div>
   </div>
   ${bmButton(p)}
@@ -189,17 +160,58 @@
       (shown.length === 1 ? " project" : " projects");
     $("#mm-clear").hidden = !filtersActive();
     $("#mm-export").disabled = $("#mm-copy-prompt").disabled = !shown.length;
-    $("#toggle span").textContent = $("#toggle").getAttribute("aria-expanded") === "true" ? "−" : "+";
   };
-  $("#sort").addEventListener("change", apply);
+
+  /* ---------- Address: filters survive a reload and can be shared ---------- */
+
+  const address = (id) => {
+    const u = new URLSearchParams();
+    const q = $("#mm-q").value.trim();
+    if (state.saved) u.set("saved", "1");
+    if (q) u.set("q", q);
+    if (state.category !== "all") u.set("subject", state.category);
+    if (state.hours) u.set("hours", state.hours);
+    if (state.involvement) u.set("involvement", state.involvement);
+    if (state.location) u.set("location", state.location);
+    if ($("#sort").value !== "default") u.set("sort", $("#sort").value);
+    if (id) u.set("project", id);
+    return location.pathname + (u.size || String(u) ? `?${u}` : "");
+  };
+
+  // Choices get a history entry, so Back undoes them. Typing replaces the current one.
+  const record = (push) => {
+    if (address() === location.pathname + location.search) return;
+    // Safari refuses if this is called very often. The next change catches up.
+    try { history[push ? "pushState" : "replaceState"]({}, "", address()); } catch (e) { /* ignore */ }
+  };
+
+  const readAddress = () => {
+    const u = new URLSearchParams(location.search);
+    const pick = (sel, value, fallback) => {
+      const box = $(sel);
+      box.value = [...box.options].some((o) => o.value === value) ? value : fallback;
+      return box.value;
+    };
+    state.saved = u.get("saved") === "1";
+    const q = u.get("q") || "";
+    if ($("#mm-q").value.trim() !== q) $("#mm-q").value = q;
+    state.q = q.trim().toLowerCase();
+    state.hours = Number(pick("#mm-hours", u.get("hours"), "0"));
+    state.involvement = pick("#mm-involvement", u.get("involvement"), "");
+    state.location = pick("#mm-location", u.get("location"), "");
+    pick("#sort", u.get("sort"), "default");
+    setCategory(catName[u.get("subject")] ? u.get("subject") : "all");
+    apply();
+  };
+
+  $("#sort").addEventListener("change", () => { apply(); record(true); });
   $("#toggle").addEventListener("click", e => {
     const b = e.currentTarget;
     b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
-    apply();
   });
   const view = (saved) => {
     state.saved = saved;
-    $("#mm-clear").click();
+    clearFilters();
     $("#projects").focus({preventScroll:true});
     $("#projects").scrollIntoView();
   };
@@ -209,7 +221,6 @@
     if (e.key !== "/" || e.metaKey || e.ctrlKey || dialog.open || e.target.matches("input,select")) return;
     e.preventDefault();
     $("#toggle").setAttribute("aria-expanded","true");
-    apply();
     $("#mm-q").focus();
   });
   /* ---------- Filter events ---------- */
@@ -220,6 +231,7 @@
   $("#mm-q").addEventListener("input", (e) => {
     state.q = e.target.value.trim().toLowerCase();
     apply();
+    record(false);
   });
 
   const setCategory = (id) => {
@@ -232,26 +244,27 @@
     if (!btn) return;
     setCategory(btn.dataset.cat);
     apply();
+    record(true);
   });
 
   form.addEventListener("change", (e) => {
     const t = e.target;
     if (t.name === "hours") state.hours = Number(t.value);
     else if (t.name === "involvement") state.involvement = t.value;
-    else if (t.name === "location") {
-      // Online or in person: ticking one unticks the other; unticking shows both.
-      form.querySelectorAll('input[name="location"]').forEach((box) => { if (box !== t) box.checked = false; });
-      state.location = t.checked ? t.value : "";
-    }
+    else if (t.name === "location") state.location = t.value;
+    else return;
     apply();
+    record(true);
   });
 
-  $("#mm-clear").addEventListener("click", () => {
+  const clearFilters = () => {
     form.reset();
     Object.assign(state, { q: "", hours: 0, involvement: "", location: "" });
     setCategory("all");
     apply();
-  });
+    record(true);
+  };
+  $("#mm-clear").addEventListener("click", clearFilters);
 
   const toggleBookmark = (id) => {
     bookmarks[bookmarks.has(id) ? "delete" : "add"](id);
@@ -266,7 +279,7 @@
 
   $("#mm-export").addEventListener("click", () => {
     const cell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-    const head = ["Title", "Mentors", "Affiliations", "Subject area", "Research areas", "Min hours per week", "Mentorship", "Team", "Location", "Summary", "Link"];
+    const head = ["Title", "Mentors", "Affiliations", "Subject area", "Research areas", "Min hours per week", "Mentor involvement", "Team", "Location", "Summary", "Link"];
     const rows = shown.map((p) => [
       p.title,
       p.teamLed && p.host ? `${p.host} team` : p.mentors.map((m) => m.name).join("; "),
@@ -294,7 +307,7 @@
     "Help me compare these example projects from LEMMA Safety. Ask about my background and available time before recommending a project. Explain which skills I would need.",
     "",
     ...shown.map(
-      (p, i) => `${i + 1}. ${p.title} (${p.areas.join(", ")}; ${p.hours}+ hrs/week). ${p.summary}`
+      (p, i) => `${i + 1}. ${p.title} (${p.areas.join(", ")}; ${hours(p)}). ${p.summary}`
     ),
   ].join("\n");
 
@@ -367,20 +380,19 @@
     const people = p.mentors.length
       ? p.mentors
           .map(
-            (m) => `<div class="mm-d__person"><span class="mm-face" aria-hidden="true">${esc(initial(m.name))}</span><p>${esc(m.name)}<small>${esc([m.role, m.affiliation].filter(Boolean).join(", "))}</small></p></div>`
+            (m) => `<div class="mm-d__person"><p>${esc(m.name)}<small>${esc([m.role, m.affiliation].filter(Boolean).join(", "))}</small></p></div>`
           )
           .join("")
-      : `<div class="mm-d__person"><span class="mm-face" aria-hidden="true">${esc(p.host ? initial(p.host) : "?")}</span><p>${p.host ? `Hosted by ${esc(p.host)}<small>Supervised by the team</small>` : "Mentor to be confirmed"}</p></div>`;
+      : `<div class="mm-d__person"><p>${p.host ? `Hosted by ${esc(p.host)}<small>Supervised by the team</small>` : "Mentor to be confirmed"}</p></div>`;
 
     const apps = data.applications;
     const applyBtn =
       apps.open && apps.url
         ? `<a class="button" href="${esc(apps.url)}">Apply as a mentee</a>`
-        : `<span class="button button--closed">${esc(apps.note)}</span>`;
+        : esc(apps.note);
 
     sheet.innerHTML = `
 <div class="mm-d__top">
-  <p class="mm-d__meta"><span>Example project</span><span>${p.areas.map(esc).join(", ")}</span>${p.recent ? "<span>Recently added</span>" : ""}</p>
   <div class="mm-d__head">
     <h2 class="mm-d__title" id="mm-d-title">${esc(p.title)}</h2>
     <div class="mm-d__btns">
@@ -389,12 +401,14 @@
       ${bmButton(p)}
     </div>
   </div>
+  <p class="mm-d__meta">Example project${p.recent ? ", recently added" : ""}</p>
   <dl class="mm-facts">
-    <div><dt>Time</dt><dd>${esc(p.hours)} hrs/week min.</dd></div>
+    <div><dt>Time</dt><dd>${hours(p)}</dd></div>
     <div><dt>Team</dt><dd>${esc(p.team)}</dd></div>
-    <div><dt>Mentorship</dt><dd>${esc(p.involvement)}</dd></div>
-    ${p.stipend ? "<div><dt>Funding</dt><dd>Stipend planned</dd></div>" : ""}
+    <div><dt>Mentor involvement</dt><dd>${esc(p.involvement)}</dd></div>
     <div><dt>Location</dt><dd>${esc(p.location)}</dd></div>
+    <div><dt>Research areas</dt><dd>${p.areas.map(esc).join(", ")}</dd></div>
+    ${p.stipend ? "<div><dt>Funding</dt><dd>Stipend planned</dd></div>" : ""}
   </dl>
   <div class="mm-d__who">${people}</div>
   <p class="mm-d__summary">${esc(p.summary)}</p>
@@ -420,7 +434,7 @@
     render(p);
     document.title = `${p.title} · LEMMA Safety`;
     if (push && currentId() !== id) {
-      history.pushState({ project: id }, "", `?project=${encodeURIComponent(id)}`);
+      history.pushState({ project: id }, "", address(id));
       pushed = true;
     }
     if (!dialog.open) dialog.showModal();
@@ -431,7 +445,7 @@
     document.title = pageTitle;
     if (!currentId()) return;
     if (pushed) history.back();
-    else history.replaceState({}, "", location.pathname);
+    else history.replaceState({}, "", address());
     pushed = false;
   });
 
@@ -443,6 +457,7 @@
   $("#mm-d-close").addEventListener("click", () => dialog.close());
 
   const sync = () => {
+    readAddress();
     const id = currentId();
     if (id && byId[id]) { pushed = history.state?.project === id; openProject(id, false); }
     else {
@@ -472,6 +487,5 @@
     openProject(item.dataset.id, true);
   });
 
-  apply();
   sync();
 })();
