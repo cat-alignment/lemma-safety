@@ -10,6 +10,7 @@
     optional  true if people can leave it blank
     words     word limit for a textarea; max is a character limit
     when      show the question only if this returns true
+    start     the choice a select begins on; fallback is used if that choice goes away
     opts      choices, as [id, label, help]. "other" opens a text box.
 
   The lists under "Shared by both forms" are what matching compares, so a
@@ -26,6 +27,8 @@
     privacyUrl: "",
     // Address for questions and data requests. Blank: no address is shown.
     contact: "",
+    // Where people under 18 write before joining.
+    under18: "cat.alignment@gmail.com",
     maxFileMB: 5,
   };
 
@@ -157,6 +160,8 @@
           { id: "stage", type: "select", label: "Academic stage", hint: "Where you are now.", half: true, opts: STAGES },
           { id: "course", type: "text", label: "Course", ph: "e.g. Mathematics", half: true, when: studying },
           { id: "field", type: "text", label: "Research field", ph: "e.g. Probability", half: true, when: working },
+          { id: "adult", type: "checks", tall: true, label: "Your age", miss: "Tick this if you’re 18 or over. If not, write to us first", opts: [["yes", "I’m 18 or over"]] },
+          { id: "adult_note", type: "html", html: () => `<p class="note">If you’re under 18, write to <a href="mailto:${esc(settings.under18)}">${esc(settings.under18)}</a> before joining. We’ll work out what’s possible case by case.</p>` },
         ],
       },
       {
@@ -260,6 +265,13 @@
     collaborator: ["For a collaborator", "Say what you’ve already tried, where you’re stuck and what you’d like them to bring."],
   };
 
+  // Who sees a part of the proposal. Nothing can be more public than the project itself.
+  const EVERYONE = ["all", "Everyone, on the website"];
+  const MATCHES = ["matches", "Matches only, in their email"];
+  const NOBODY = ["hidden", "Not shown"];
+  const levels = (v) => (v.show_project === "matches" ? [MATCHES, NOBODY] : [EVERYONE, MATCHES, NOBODY]);
+  const shows = (id, label, more) => ({ id: `show_${id}`, type: "select", label, half: true, start: "all", fallback: "matches", opts: levels, ...more });
+
   const propose = {
     submit: "Send proposal",
     done: "Thanks. We have your proposal.",
@@ -271,7 +283,7 @@
         fields: [
           { id: "returning", type: "checks", tall: true, optional: true, label: "Have you proposed a project before?", opts: [["yes", "I already have a proposer account", "We’ll use the bio and links from your account"]] },
           { id: "name", type: "text", label: "Name", hint: "As you’d like it to appear.", auto: "name", half: true },
-          { id: "email", type: "email", label: "Email", hint: "Not shown on the board.", auto: "email", half: true },
+          { id: "email", type: "email", label: "Email", hint: "You can choose who sees it below.", auto: "email", half: true },
           { id: "institution", type: "text", label: "Institution", hint: "Write “Independent” if you don’t have one.", auto: "organization", half: true, when: fresh },
           { id: "position", type: "text", label: "Role", hint: "Shown beside your name.", ph: "e.g. Postdoc", half: true, when: fresh },
           { id: "bio", type: "textarea", words: 100, label: "Short bio", hint: "What you work on and, if you’ve mentored before, who and on what.", when: fresh },
@@ -375,28 +387,33 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
         id: "apply",
         title: "Applications",
         fields: [
+          { id: "deadline", type: "date", optional: true, label: "Application deadline", hint: "Leave this blank to stay open until the places are filled.", half: true },
           {
-            id: "access", type: "radio", label: "Who can apply?",
+            id: "format", type: "checks", tall: true, label: "What will applicants do?", hint: "Every application comes with the person’s profile: a short bio, their background, institution and academic stage, and their CV if they’ve added one. Choose anything you’d like on top of that.",
             opts: [
-              ["matched", "People who match", "Only those who meet your requirements"],
-              ["open", "Anyone", "Matches are still invited, and anyone else can apply too"],
-            ],
-          },
-          { id: "rolling", type: "checks", tall: true, optional: true, label: "Closing", opts: [["yes", "No deadline: close when the places are filled"]] },
-          { id: "deadline", type: "date", label: "Application deadline", half: true, when: (v) => !has(v.rolling, "yes") },
-          {
-            id: "format", type: "checks", tall: true, label: "What will applicants do?", hint: "Everyone sends their profile and CV. Choose anything you’d like on top of that.",
-            opts: [
-              ["profile", "Nothing more", "You’ll choose from profiles and CVs"],
-              ["written", "Written responses"],
+              ["profile", "Nothing more", "You’ll choose from their profiles"],
+              ["written", "Written responses", "We’ll ask your questions as part of the application and send you the answers with it"],
               ["interview", "Interview"],
               ["task", "Short task", "Say below how long it should take"],
             ],
             only: ["profile"],
           },
-          { id: "questions", type: "rows", label: "Your questions", hint: "Two or three is usually enough.", cols: [{ id: "q", label: "Question", need: true, ph: "e.g. Which part of this project interests you, and why?" }, { id: "limit", label: "Word limit", ph: "e.g. 150", narrow: true }], add: "Add a question", limit: 5, when: (v) => has(v.format, "written") },
+          { id: "questions", type: "rows", label: "Your questions", hint: "We’ll include these in the application. Two or three is usually enough.", cols: [{ id: "q", label: "Question", need: true, ph: "e.g. Which part of this project interests you, and why?" }, { id: "limit", label: "Word limit", ph: "e.g. 150", narrow: true }], add: "Add a question", limit: 5, when: (v) => has(v.format, "written") },
           { id: "rounds", type: "select", label: "Number of rounds", start: "1", half: true, when: (v) => (v.format || []).some((f) => f !== "profile"), opts: [["1", "One"], ["2", "Two"], ["3", "Three"]] },
           { id: "process", type: "textarea", words: 150, optional: true, label: "Anything applicants should know about the process", hint: "For example, what each round involves and when they’ll hear back." },
+        ],
+      },
+      {
+        id: "visibility",
+        title: "Who can see what",
+        intro: "“Matches only” details go in the email we send to people who match, and stay off the website. “Not shown” details are seen only by the LEMMA team.",
+        fields: [
+          shows("project", "The whole project", { opts: [EVERYONE, MATCHES] }),
+          shows("apply", "The link to apply", { opts: (v) => levels(v).slice(0, -1) }),
+          shows("you", "Your name, institution, role and bio", { hint: "Includes any co-mentors." }),
+          shows("email", "Your email address", { start: "hidden" }),
+          shows("links", "Your links", { hint: "Past work and any others." }),
+          shows("host", "Host organisation", { when: (v) => !!(v.host || "").trim() }),
         ],
       },
       {
@@ -415,12 +432,12 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
           { id: "card", type: "html", html: (v) => card(v) },
           {
             id: "who", type: "html",
-            html: () => `<p>Your name, role, institution, bio and links will be public once the project is on the board. Your email address won’t be. When someone matches, you’ll see a summary without their name. You’ll see their full profile and CV if they apply.</p>${yourData}`,
+            html: () => `<p>Once the project is approved, people will see it as you chose under “Who can see what”. When someone matches, you’ll see a summary without their name. You’ll see their full profile and CV if they apply.</p>${yourData}`,
           },
           {
             id: "agree", type: "checks", tall: true, label: "Your agreement", miss: "Tick both boxes to continue", all: true,
             opts: [
-              ["publish", "I agree to LEMMA storing my information and publishing this project"],
+              ["publish", "I agree to LEMMA storing my information and sharing this project as I chose above"],
               ["confidential", "I’ll use applicants’ information only to choose people for this project"],
             ],
           },
@@ -431,7 +448,10 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
 
   /* ---------- From a proposal to an entry in projects.js ---------- */
 
-  const toProject = (v) => {
+  // audience is "all" (the website) or "matches" (their email). Leaves out what they shouldn't see.
+  const toProject = (v, audience = "all") => {
+    const sees = (id) => (audience === "all" ? v[`show_${id}`] === "all" : ["all", "matches"].includes(v[`show_${id}`]));
+    const links = [...(v.work || []), ...(v.otherlinks || [])].filter((l) => l.url);
     const where = [inPerson(v) && (v.based || "").trim(), online(v) && "online"].filter(Boolean).join(" or ");
     const noun = (v.applicants || []).every((a) => a === "collaborator") ? "collaborator" : has(v.applicants, "collaborator") ? "" : "mentee";
     const few = +v.min || 0, many = +v.max || few;
@@ -441,8 +461,12 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
     return {
       id: (v.title || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50),
       title: v.title || "",
-      ...(v.host ? { host: v.host } : {}),
-      mentors: [{ name: v.name || "", affiliation: v.institution || "", role: v.position || "" }, ...(v.comentors || []).filter((m) => m.name)],
+      ...(v.host && sees("host") ? { host: v.host } : {}),
+      mentors: sees("you") ? [{ name: v.name || "", affiliation: v.institution || "", role: v.position || "" }, ...(v.comentors || []).filter((m) => m.name)] : [],
+      ...(sees("you") ? { bio: v.bio || "" } : { mentorsHidden: true }),
+      ...(sees("email") ? { email: v.email || "" } : {}),
+      ...(sees("links") && links.length ? { links } : {}),
+      canApply: sees("apply"),
       ...(v.funding === "stipend" ? { stipend: true, stipendAmount: v.stipend || "" } : {}),
       summary: v.summary || "",
       categories: v.areas || [],
@@ -460,15 +484,16 @@ ${(picked.length ? picked : Object.keys(tips)).map((k) => `<p><b>${tips[k][0]}.<
   };
 
   function card(v) {
-    const p = toProject(v);
+    const listed = v.show_project !== "matches";
+    const p = toProject(v, listed ? "all" : "matches");
     const blank = (t) => `<span class="blank">${t}</span>`;
     const topic = p.categories.map((c) => (c === "other" && v.areas_other ? v.areas_other : nameOf(AREAS, c))).filter(Boolean);
     const names = p.mentors.map((m) => m.name).filter(Boolean).map(esc).join(" &amp; ");
     const orgs = [...new Set(p.mentors.map((m) => m.affiliation).filter(Boolean))].map(esc).join(", ");
-    return `<p class="lab">How it will look on the board</p><div class="card">
+    return `<p class="lab">${listed ? "How it will look on the board" : "How matches will see it. It won’t be on the board."}</p><div class="card">
 <p class="mm-title">${esc(p.title) || blank("Your title")}</p>
 <p class="mm-abs">${esc(p.summary) || blank("Your summary")}</p>
-<div class="details"><div><b>${names || blank("Your name")}</b>${orgs ? `<span>${orgs}</span>` : ""}</div>
+<div class="details"><div><b>${p.mentorsHidden ? "Proposer not shown" : names || blank("Your name")}</b>${orgs ? `<span>${orgs}</span>` : ""}</div>
 <div>${topic.map((t) => `<span>${esc(t)}</span>`).join("") || blank("Subject area")}</div>
 <div>${esc(p.location) || blank("Location")}</div>
 <div><span>${p.hours ? p.hours + "+ hours/week" : blank("Hours")}</span>${p.stipend ? "<span>Stipend planned</span>" : ""}</div></div></div>`;

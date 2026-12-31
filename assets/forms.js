@@ -202,7 +202,7 @@ ${def.sections
           if (now !== f._last) {
             const ids = o.map((x) => x[0]);
             if (Array.isArray(v[f.id])) v[f.id] = v[f.id].filter((x) => ids.includes(x));
-            else if (!ids.includes(v[f.id])) v[f.id] = "";
+            else if (!ids.includes(v[f.id])) v[f.id] = ids.includes(f.fallback) ? f.fallback : "";
             box.querySelector(".ctl").innerHTML = control(f);
             f._last = now;
           }
@@ -321,7 +321,7 @@ ${def.sections
         if (f.type === "checks" && x.includes("other")) out[f.id + "_other"] = v[f.id + "_other"].trim();
       });
       const files = Object.entries(cv).filter(([, file]) => file);
-      return { form: name, answers: out, ...(files.length ? { files: Object.fromEntries(files.map(([k, file]) => [k, file.name])) } : {}), ...(name === "propose" ? { project: toProject(out) } : {}) };
+      return { form: name, answers: out, ...(files.length ? { files: Object.fromEntries(files.map(([k, file]) => [k, file.name])) } : {}), ...(name === "propose" ? { project: out.show_project === "all" ? toProject(out) : null } : {}) };
     };
 
     const flat = (x) => (Array.isArray(x) ? x.map((r) => (typeof r === "object" ? Object.values(r).filter(Boolean).join(" – ") : r)).join("; ") : String(x));
